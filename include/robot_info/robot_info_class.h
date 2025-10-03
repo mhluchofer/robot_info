@@ -1,16 +1,16 @@
 #ifndef ROBOT_INFO_CLASS_H
 #define ROBOT_INFO_CLASS_H
 
+#pragma once
 #include <ros/ros.h>
 #include <robotinfo_msgs/RobotInfo10Fields.h>
 #include <string>
 
 class RobotInfo {
 protected:
-    ros::NodeHandle nh;
-    ros::Publisher info_pub;
+    ros::NodeHandle* nh;       // Puntero al NodeHandle
+    ros::Publisher pub;        // Publicador ROS
 
-    // Variables de información del robot
     std::string robot_description;
     std::string serial_number;
     std::string ip_address;
@@ -18,7 +18,7 @@ protected:
 
 public:
     // Constructor
-    RobotInfo(ros::NodeHandle& nh,
+    RobotInfo(ros::NodeHandle* node_handle,
               const std::string& description,
               const std::string& serial,
               const std::string& ip,
