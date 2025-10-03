@@ -214,6 +214,7 @@ add_executable(agv_robot_info_node
   src/agv_robot_info_node.cpp
   src/agv_robot_info_class.cpp
   src/robot_info_class.cpp   # Clase base también debe compilarse
+  src/hydraulic_system_monitor.cpp
 )
 
 target_link_libraries(agv_robot_info_node

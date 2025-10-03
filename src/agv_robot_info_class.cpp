@@ -5,9 +5,11 @@
 // Constructor: llama al constructor de la clase base con RobotConfig
 AGVRobotInfo::AGVRobotInfo(ros::NodeHandle* nh,
                            const RobotConfig& cfg,
-                           const std::string& payload)
+                           const std::string& payload,
+                           const HydraulicSystemMonitor& monitor)
     : RobotInfo(nh, cfg),  // Constructor de la base
-      maximum_payload(payload)
+      maximum_payload(payload),
+      hydraulic_monitor(monitor) // Inicializa el monitor
 {
     ROS_INFO("AGVRobotInfo node initialized.");
 }
@@ -25,10 +27,12 @@ void AGVRobotInfo::publish_data() {
     // Campo adicional de la clase derivada
     msg.data_field_05 = "maximum_payload: " + maximum_payload;
 
-    // Los demás campos vacíos
-    msg.data_field_06 = "";
-    msg.data_field_07 = "";
-    msg.data_field_08 = "";
+ // Campos del HydraulicSystemMonitor
+    msg.data_field_06 = "hydraulic_oil_temperature: " + hydraulic_monitor.getOilTemperature();
+    msg.data_field_07 = "hydraulic_oil_tank_fill_level: " + hydraulic_monitor.getTankFillLevel();
+    msg.data_field_08 = "hydraulic_oil_pressure: " + hydraulic_monitor.getPressure();
+
+    // Campos restantes vacíos
     msg.data_field_09 = "";
     msg.data_field_10 = "";
 

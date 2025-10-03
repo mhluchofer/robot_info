@@ -1,4 +1,5 @@
 #include "robot_info/agv_robot_info_class.h"
+#include "robot_info/hydraulic_system_monitor.h"
 #include <ros/ros.h>
 
 int main(int argc, char** argv)
@@ -13,14 +14,19 @@ int main(int argc, char** argv)
     cfg.ip = "169.254.5.180";
     cfg.firmware = "3.5.8";
 
-    // Crear objeto AGVRobotInfo usando RobotConfig y maximum_payload
-    AGVRobotInfo agv_robot(&nh, cfg, "100 Kg");
+    // Configuración del monitor hidráulico (puede usarse valores por defecto o personalizados)
+    HydraulicSystemMonitor monitor("45C", "100%", "250 bar");
+
+    // Crear objeto AGVRobotInfo
+    AGVRobotInfo agvRobot(&nh, cfg, "100 Kg", monitor);
 
     ros::Rate loop_rate(1); // Publicar cada 1 segundo
 
+    ROS_INFO("AGVRobotInfo node started.");
+
     while (ros::ok())
     {
-        agv_robot.publish_data();
+        agvRobot.publish_data();
         ros::spinOnce();
         loop_rate.sleep();
     }
