@@ -1,29 +1,27 @@
 #include "robot_info/robot_info_class.h"
 #include <ros/ros.h>
 
-int main(int argc, char** argv)
-{
-    // Inicializar ROS
-    ros::init(argc, argv, "robot_info_node");
-    ros::NodeHandle nh;
+int main(int argc, char **argv) {
+  ros::init(argc, argv, "robot_info_node");
+  ros::NodeHandle nh;
 
-    // Crear el objeto RobotInfo con los datos del robot
-    RobotInfo robot(&nh,
-                    "Cooper100",     // robot_description
-                    "567A359",       // serial_number
-                    "169.254.5.180", // ip_address
-                    "3.5.8");        // firmware_version
+  // Crear struct RobotConfig con los datos del robot
+  RobotConfig cfg;
+  cfg.description = "Cooper100";
+  cfg.serial = "567A359";
+  cfg.ip = "169.254.5.180";
+  cfg.firmware = "3.5.8";
 
-    ros::Rate loop_rate(1); // Publicar cada 1 segundo
+  // Crear objeto RobotInfo usando RobotConfig
+  RobotInfo robot(&nh, cfg);
 
-    while (ros::ok())
-    {
-        // Publicar la información del robot
-        robot.publish_data();
+  ros::Rate loop_rate(1); // Publicar cada 1 segundo
 
-        //ros::spinOnce();
-        //loop_rate.sleep();
-    }
+  while (ros::ok()) {
+    robot.publish_data();
+    ros::spinOnce();
+    loop_rate.sleep();
+  }
 
-    return 0;
+  return 0;
 }

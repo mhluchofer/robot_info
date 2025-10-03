@@ -1,15 +1,22 @@
 #ifndef ROBOT_INFO_CLASS_H
 #define ROBOT_INFO_CLASS_H
 
-#pragma once
 #include <ros/ros.h>
 #include <robotinfo_msgs/RobotInfo10Fields.h>
 #include <string>
 
+// Struct para pasar la configuración del robot
+struct RobotConfig {
+    std::string description;
+    std::string serial;
+    std::string ip;
+    std::string firmware;
+};
+
 class RobotInfo {
 protected:
-    ros::NodeHandle* nh;       // Puntero al NodeHandle
-    ros::Publisher pub;        // Publicador ROS
+    ros::Publisher pub;
+    ros::NodeHandle* nh;
 
     std::string robot_description;
     std::string serial_number;
@@ -17,17 +24,13 @@ protected:
     std::string firmware_version;
 
 public:
-    // Constructor
-    RobotInfo(ros::NodeHandle* node_handle,
-              const std::string& description,
-              const std::string& serial,
-              const std::string& ip,
-              const std::string& firmware);
+    // Constructor usando el struct RobotConfig
+    RobotInfo(ros::NodeHandle* node_handle, const RobotConfig& cfg);
 
     virtual ~RobotInfo() {}
 
-    // Método virtual para publicar 
+    // Método virtual para publicar
     virtual void publish_data();
 };
 
-#endif 
+#endif
